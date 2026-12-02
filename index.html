@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamber Hub Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday staff training: warm, plain, readable from the back of a room
+   IDEA a Muskoka trail guide: each slide is one stop, the Hub's real screens are the landmarks
+   PICTURE a drawn lake-and-pines scene on the cover, then a simplified Hub screen on most slides
+   COLOUR deep lake blue fields, pink granite support, sunset orange for the one thing to remember
+   TYPE Archivo for titles, Atkinson Hyperlegible (built for low vision) for everything else
+   LAYOUT one slide per screen, text left and screen right on a laptop; stacked text then screen on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1a24);--ink:light-dark(#13212b,#e7eef3);--soft:light-dark(#4a5a66,#a9bac6);
+--lake:#123f5a;--lake2:light-dark(#e6f0f6,#14303f);--granite:light-dark(#f6ddd1,#3a2a24);--sun:#e8562a;--sunText:light-dark(#b8401b,#ff8a62);
+--line:light-dark(#d8e1e8,#24394a);--card:light-dark(#ffffff,#132532);--hub:#2563eb;--ok:#0f8a5f;--late:#d23b3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.2vw,50px)}
+p{margin:0 0 .8em;max-width:62ch}
+b{font-weight:700}
+.deck{height:calc(100% - 64px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(24px,4vw,60px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.in.one{grid-template-columns:minmax(0,1fr)}
+.lead{font-size:clamp(20px,1.8vw,23px)}
+.soft{color:var(--soft)}
+ul.pts{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:.55em}
+ul.pts li{padding-left:1.3em;position:relative;max-width:60ch}
+ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:.55em;height:.55em;border-radius:50%;background:var(--lake);outline:2px solid var(--lake2)}
+.remember{background:var(--granite);border-radius:12px;padding:14px 18px;margin-top:.6em;max-width:60ch}
+.remember b{color:var(--sunText)}
+kbd{font:700 .95em "Atkinson Hyperlegible",sans-serif;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:9px;padding:.12em .55em;white-space:nowrap}
+.tag{display:inline-block;font-size:14px;padding:2px 9px;border-radius:99px;background:var(--lake2);white-space:nowrap}
+/* cover */
+.cover{background:var(--lake);color:#fff;padding:0;position:relative}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .txt{position:relative;max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,80px) max(5vw,18px)}
+.cover h1{font-size:clamp(46px,7.5vw,96px);margin-bottom:.25em}
+.cover p{font-size:clamp(20px,2vw,26px);max-width:34ch}
+.cover small{display:block;font-size:16px;opacity:.85;margin-top:1.2em}
+/* drawn Hub screens */
+.screen{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 0 -6px var(--lake2);overflow:hidden;font-size:16px}
+.bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px}
+.sc{padding:14px 16px;display:grid;gap:10px}
+.sc h4{margin:0;font:700 17px Archivo,sans-serif}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.row .l{display:flex;gap:10px;align-items:center}
+.box{width:20px;height:20px;border:2px solid var(--soft);border-radius:5px;flex:none}
+.box.done{background:var(--ok);border-color:var(--ok)}
+.row.done .t{text-decoration:line-through;color:var(--soft)}
+.due{font-size:14px;color:var(--soft);white-space:nowrap}
+.late{color:var(--late)}
+.red{border-color:var(--late);background:color-mix(in srgb,var(--late) 7%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mini{border:1px solid var(--line);border-radius:9px;padding:10px}
+.mini b{display:block;font:800 26px Archivo,sans-serif;color:var(--hub)}
+.btn{font:700 16px "Atkinson Hyperlegible",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.int{border-radius:99px;font-size:15px;min-height:40px;padding:6px 12px}
+.btn.int.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.btn.on{border-color:var(--hub);background:color-mix(in srgb,var(--hub) 12%,var(--card))}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+input[type=text]{font:16px "Atkinson Hyperlegible",sans-serif;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.hbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.track{height:16px;background:var(--lake2);border-radius:5px;position:relative}
+.track span{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.track .cap{position:absolute;top:-4px;bottom:-4px;left:66%;border-left:2px dashed var(--ink)}
+/* flow and steps */
+.flow{display:grid;gap:10px;counter-reset:f}
+.flow div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--lake2);border-radius:12px;padding:10px 14px}
+.flow div::before{counter-increment:f;content:counter(f);width:44px;height:44px;border-radius:50%;background:var(--lake);color:#fff;display:grid;place-items:center;font:800 19px Archivo,sans-serif}
+.flow.plain div{grid-template-columns:minmax(0,1fr)}
+.flow.plain div::before{display:none}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.map div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.map h3{font:700 20px Archivo,sans-serif;margin:0 0 4px}
+.map p{margin:0;font-size:17px;color:var(--soft)}
+.map .sub{font-size:15px;margin-top:6px;color:var(--ink)}
+.habits{display:grid;gap:12px}
+.habit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.habit .time{font:800 22px Archivo,sans-serif;color:var(--sunText);white-space:nowrap}
+.check label{display:flex;gap:14px;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;min-height:56px}
+.check input{width:26px;height:26px;accent-color:var(--ok);flex:none}
+.check{display:grid;gap:10px}
+.sample{font-size:14px;color:var(--soft);margin-top:8px}
+.money{font:800 clamp(34px,4vw,48px) Archivo,sans-serif;color:var(--hub)}
+input[type=range]{width:100%;accent-color:var(--ok);min-height:44px}
+/* controls */
+nav.ctl{height:64px;display:flex;align-items:center;gap:12px;padding:0 max(5vw,14px);border-top:1px solid var(--line);background:var(--bg)}
+nav.ctl .btn{padding:8px 16px}
+.prog{flex:1;height:8px;background:var(--lake2);border-radius:9px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.count{font-size:16px;white-space:nowrap;color:var(--soft)}
+@media (max-width:820px){.in{grid-template-columns:minmax(0,1fr);align-items:start}.slide{padding-bottom:40px}body{font-size:18px}}
+@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:4.5em minmax(0,1fr);}.hbar .due{grid-column:2}nav.ctl .btn{padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.prog span{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="-1">
+
+<!-- 1 cover -->
+<section class="slide cover" aria-label="Cover">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f5a"/><stop offset="1" stop-color="#2f6f8c"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a74"/><stop offset="1" stop-color="#0d3247"/></linearGradient>
+<g id="pine"><path d="M0 0 L-26 46 H-12 L-34 86 H-14 L-40 130 H40 L14 86 H34 L12 46 H26 Z"/><rect x="-5" y="128" width="10" height="22"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1180" cy="430" r="110" fill="#f6ddd1" opacity=".9"/>
+<path d="M0 560 C220 470 420 520 620 480 C860 430 1040 500 1260 450 C1420 415 1520 440 1600 430 V640 H0Z" fill="#3c7f8e" opacity=".55"/>
+<path d="M0 610 C260 540 480 590 700 555 C940 515 1180 575 1600 520 V680 H0Z" fill="#245e6e"/>
+<g fill="#1b4a4f" id="ridge"></g>
+<rect y="660" width="1600" height="240" fill="url(#water)"/>
+<path d="M1040 690 h260 M1080 720 h180 M1110 750 h120" stroke="#f6ddd1" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M0 760 C180 700 300 720 420 690 C520 668 620 700 700 740 L760 900 H0Z" fill="#c98f7c"/>
+<path d="M0 790 C160 740 300 760 430 730 C520 712 600 740 660 780 L700 900 H0Z" fill="#a86f5f"/>
+<path d="M60 800 C180 770 300 780 420 760" stroke="#f6ddd1" stroke-width="4" fill="none" opacity=".6"/>
+<g fill="#16383b" id="front"></g>
+</svg>
+<div class="txt">
+<h1>Chamber Hub</h1>
+<p>What it does, why it's worth keeping up to date, and how it can take some of the busywork off your plate.</p>
+<small>About 15 minutes. Use the arrow keys, or the Next button at the bottom.</small>
+</div>
+</section>
+
+<!-- 2 why -->
+<section class="slide" aria-label="Why it matters">
+<div class="in">
+<div>
+<h2>Know every member and prospect, and what they might want from us</h2>
+<p class="lead">The Hub is where we keep track of every business we work with: who they are, where they stand with us, and which of our programs, events and sponsorships could suit them.</p>
+<div class="remember"><b>The Hub only knows what we tell it.</b> When it's up to date, anyone on the team can find the right businesses for an opportunity in a minute.</div>
+</div>
+<div class="flow">
+<div><span>A prospect signs up for one of our events.</span></div>
+<div><span>Someone adds them to the Hub and ticks <b>Advertising</b> under Interested in.</span></div>
+<div><span>Months later, an ad spot opens up. Filter the Members list by Advertising and they're on it.</span></div>
+</div>
+</div>
+</section>
+
+<!-- 4 map -->
+<section class="slide" aria-label="Map of the Hub">
+<div class="in one">
+<div>
+<h2>A quick map of the menu</h2>
+<p class="lead">You don't need all of it. Most days you'll live on <b>Today</b> and the member pages.</p>
+</div>
+<div class="map">
+<div><h3>Today</h3><p>Your day on one page: tasks, meetings, renewals and who to say hello to.</p></div>
+<div><h3>Dashboard</h3><p>The membership numbers at a glance, including a revenue projection.</p></div>
+<div><h3>Tasks</h3><p>Everything that needs doing, each with one person responsible.</p></div>
+<div><h3>Projects</h3><p>Events, grants, sponsorships and anything with several steps.</p><p class="sub">Inside: Team pulse, Team calendar, Board report</p></div>
+<div><h3>Members &amp; prospects</h3><p>Every business we work with, where they stand, and what they're interested in.</p><p class="sub">Inside: Renewal queue</p></div>
+<div><h3>Tools</h3><p>Handy extras for events and new members.</p><p class="sub">Member requests, Nametags, Event stats, VIC stats</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5 today -->
+<section class="slide" aria-label="Today page">
+<div class="in">
+<div>
+<h2>Start every morning on Today</h2>
+<p class="lead">It's the first page you see when you sign in, and it's built around you.</p>
+<ul class="pts">
+<li><b>Your tasks:</b> anything carried over, today's, and what's coming later this week. Tick the box when it's done.</li>
+<li><b>Today's meetings</b> from your Google Calendar, once it's connected.</li>
+<li><b>Your renewals</b> and <b>"Say hello"</b>: members you look after, including any we haven't heard from in a year.</li>
+<li><b>New member requests</b> and what the team has on this week.</li>
+</ul>
+<p class="soft">There's a progress ring and a streak for workdays in a row where you finished something. Weekends don't break it.</p>
+</div>
+<div class="screen" aria-label="Sample Today page">
+<div class="bar"><i></i><i></i><i></i><span>Chamber Hub · Today</span></div>
+<div class="sc">
+<h4>Good morning. 2 of 4 done</h4>
+<div class="row done"><span class="l"><span class="box done"></span><span class="t">Send sponsor thank-yous</span></span><span class="due">today</span></div>
+<div class="row done"><span class="l"><span class="box done"></span><span class="t">Call North Shore Marine</span></span><span class="due">today</span></div>
+<div class="row"><span class="l"><span class="box"></span><span class="t">Book caterer for mixer</span></span><span class="due late">1 day late</span></div>
+<div class="row"><span class="l"><span class="box"></span><span class="t">Draft December newsletter</span></span><span class="due">Thu</span></div>
+<div class="two">
+<div class="mini"><span class="soft">Your renewals</span><b>3</b><span>due this month</span></div>
+<div class="mini"><span class="soft">Say hello</span><b>5</b><span>quiet for a year</span></div>
+</div>
+<div class="sample">Sample screen with made-up businesses.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6 find -->
+<section class="slide" aria-label="Find a member">
+<div class="in">
+<div>
+<h2>Find any member in two seconds</h2>
+<p class="lead">On any page, press <kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>⌘</kbd> + <kbd>K</kbd> on a Mac, or just <kbd>/</kbd>.</p>
+<p>Prefer the mouse? Click <b>Find a member</b> at the top of the menu. It does the same thing.</p>
+<p>Type part of a business name, a person's name or an email address. You see their tier, renewal date, contacts and last contact without leaving the page you're on.</p>
+<p class="soft">Try it in the practice box. Type "lake", "sam" or "bakery".</p>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Find a member</span></div>
+<div class="sc">
+<label for="q" class="soft" style="font-size:15px">Business, person or email</label>
+<input type="text" id="q" placeholder="Start typing…" autocomplete="off">
+<div id="results" class="sc" style="padding:0"></div>
+<div class="sample">Sample businesses for practice.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7 member page -->
+<section class="slide" aria-label="Member pages">
+<div class="in">
+<div>
+<h2>A member's page: who they are and what fits them</h2>
+<ul class="pts">
+<li><b>Interested in:</b> at the top of every member and prospect page. Click anything we offer that they might want, and it saves straight away. Not on the list? Type your own.</li>
+<li><b>Membership:</b> tier, add-ons like the Enhanced listing, renewal date, and the <b>account owner</b> on our team who looks after them.</li>
+<li><b>Projects they're part of:</b> link a business to an event or campaign as a sponsor, partner, vendor or funder, with the amount.</li>
+<li><b>Events:</b> the Eventbrite events their people signed up for and whether they came.</li>
+<li><b>History:</b> notes from conversations, so the next person doesn't start from scratch.</li>
+</ul>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Members · Lakeside Bakery</span></div>
+<div class="sc">
+<h4>Lakeside Bakery <span class="tag">Bronze</span> <span class="tag">Enhanced listing</span></h4>
+<div class="chips" id="ints" role="group" aria-label="Interested in"><button class="btn int on" aria-pressed="true">✓ Sponsorship</button><button class="btn int on" aria-pressed="true">✓ Workshops and training</button><button class="btn int" aria-pressed="false">+ Advertising</button><button class="btn int" aria-pressed="false">+ Awards Gala</button><button class="btn int" aria-pressed="false">+ Networking events</button></div>
+<div class="row"><span>Account owner: <b>you</b></span><span class="due">Renews Mar 12</span></div>
+<div class="row"><span><b>Awards Gala 2027</b> · Sponsor</span><span class="due">$1,500</span></div>
+<div class="row"><span>Business After 5 · <span style="color:var(--ok)">came</span></span><span class="due">Sep 18</span></div>
+<div class="sample">Sample record. Try clicking the interests.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8 prospects -->
+<section class="slide" aria-label="Prospects">
+<div class="in">
+<div>
+<h2>Prospects: every business that could join</h2>
+<p class="lead">If a business comes to an event, calls about joining or gets mentioned by a member, add them as a prospect.</p>
+<ul class="pts">
+<li><b>Lead source:</b> note how they found us, such as an event, a referral or the website.</li>
+<li><b>Account owner:</b> give them one person on our team, so it's clear who follows up.</li>
+<li><b>Convert to member</b> when they join. Their history comes with them.</li>
+</ul>
+<p class="soft">The Add screen warns you if a similar name is already in the Hub, so we don't end up with two records.</p>
+</div>
+<div class="flow plain">
+<div><span><b>From events:</b> Event stats lists businesses that keep coming but aren't members. Click <b>Add as prospect</b>.</span></div>
+<div><span><b>From the website:</b> membership applications arrive in Member requests by themselves.</span></div>
+<div><span><b>From anywhere else:</b> Members &amp; prospects → Add.</span></div>
+<div><span><b>Finding them later:</b> filter the list by what they're interested in, tier, category or account owner, and export it to a spreadsheet.</span></div>
+</div>
+</div>
+</section>
+
+<!-- 8b log contact -->
+<section class="slide" aria-label="Log contact">
+<div class="in">
+<div>
+<h2>Add the details with Log contact</h2>
+<p class="lead">The ticks show what a business is interested in. After a conversation, click <b>Log contact</b> to add the details: timing, budget, who to talk to. Want a reminder? Pick a follow-up date and it lands on your Today page.</p>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Log contact · Lakeside Bakery</span></div>
+<div class="sc">
+<div class="chips" id="kinds" role="group" aria-label="Kind of contact">
+<button class="btn on">Call</button><button class="btn">Email</button><button class="btn">Meeting</button><button class="btn">Note</button>
+</div>
+<div class="row" style="display:block"><span class="soft" style="font-size:15px">What happened</span><br>Spoke with Sam. Interested in sponsoring the gala. Wants the package by the 15th.</div>
+<span class="soft" style="font-size:15px">Remind me to follow up</span>
+<div class="chips" id="fu" role="group" aria-label="Follow-up">
+<button class="btn">No follow-up</button><button class="btn">In 3 days</button><button class="btn on">In a week</button><button class="btn">In 2 weeks</button><button class="btn">In a month</button>
+</div>
+<div class="row" style="justify-content:flex-start"><span class="box"></span><span id="fuText">A follow-up task for next week will appear on your Today page.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9 renewals -->
+<section class="slide" aria-label="Renewal queue">
+<div class="in">
+<div>
+<h2>The renewal queue shows who needs a nudge</h2>
+<p class="lead">Members → <b>Renewal queue</b> lists everyone who's overdue or renewing soon, with their last contact and next step.</p>
+<p><b>Start with the red ones.</b> Red means overdue, with nothing logged and nothing planned. Those are the members most likely to slip away quietly.</p>
+<p>When a payment comes in, click <b>Record renewal</b>. It moves their renewal date forward a year and notes the amount. Invoicing still happens in QuickBooks.</p>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Renewal queue</span></div>
+<div class="sc">
+<div class="row red"><span><b>Granite Ridge Paving</b><br><span class="due late">40 days overdue · no contact logged</span></span><span class="due late">Nothing planned</span></div>
+<div class="row"><span><b>North Shore Marine</b><br><span class="due">12 days overdue · called Nov 24</span></span><span class="due">Follow up Dec 3</span></div>
+<div class="row"><span><b>Lakeside Bakery</b><br><span class="due">renews in 9 days · emailed Nov 20</span></span><span class="due">Follow up Dec 8</span></div>
+<div class="sample">Sample rows.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10 tasks and projects -->
+<section class="slide" aria-label="Tasks and projects">
+<div class="in">
+<div>
+<h2>Tasks and projects: one person responsible</h2>
+<p class="lead">Every task has one name on it, so nothing falls between two people.</p>
+<ul class="pts">
+<li><b>Add a task:</b> type it and press Enter. Use <b>More details…</b> for a due date, a project, a member or a different person.</li>
+<li>Add a <b>Supporting</b> person, <b>Links</b> to Drive or Eventbrite, or mark it <b>Waiting</b> with a note on what it's waiting for.</li>
+<li><b>Projects</b> are for anything with several steps. Each has an owner, a status, a due date, tasks, updates and the members involved.</li>
+<li>When an event is over, click <b>Add results</b>: attendance, revenue, new members and lessons. Next year the Hub shows them back to you and offers to copy the task list.</li>
+</ul>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Projects · Golf Day 2027</span></div>
+<div class="sc">
+<div class="row"><span><b>Owner:</b> you · <span class="tag">In progress</span></span><span class="due">Due Jun 10</span></div>
+<div class="remember" style="margin:0;font-size:15px"><b>Last year:</b> 96 golfers, 4 new members. Lesson: book the course by February.</div>
+<div class="row"><span class="l"><span class="box done"></span><span class="t">Confirm course booking</span></span><span class="due">Feb 1</span></div>
+<div class="row"><span class="l"><span class="box"></span><span class="t">Sponsor package out</span></span><span class="due">Mar 15</span></div>
+<div class="row"><span class="l"><span class="box"></span><span class="t">Prizes <span class="tag">Waiting: donor reply</span></span></span><span class="due">Apr 30</span></div>
+<div class="sample">Sample project.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 pulse -->
+<section class="slide" aria-label="Team pulse and calendar">
+<div class="in">
+<div>
+<h2>Team pulse: who has room, and what's slipping</h2>
+<ul class="pts">
+<li>A bar per person shows their open tasks against a comfortable load. People are labelled <b>Has room</b>, <b>Steady</b>, <b>At capacity</b> or <b>Overloaded</b>.</li>
+<li><b>Project health</b> lists projects worst first: past due, falling behind, stalled or needing setup.</li>
+<li>Click <b>Connect calendar</b> once with your Chamber Google account. Your meetings then count toward how busy you are.</li>
+</ul>
+<div class="remember"><b>Privacy:</b> teammates only see when you're busy, never what the meeting is. Your Hub tasks also show in Google Calendar on a calendar called "Chamber Hub". Edit them in the Hub.</div>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Team pulse</span></div>
+<div class="sc">
+<h4>Who has what on their plate</h4>
+<div class="hbar"><span>Alex</span><span class="track"><span style="width:38%;background:var(--ok)"></span><span class="cap"></span></span><span class="due">Has room</span></div>
+<div class="hbar"><span>Jordan</span><span class="track"><span style="width:60%;background:var(--hub)"></span><span class="cap"></span></span><span class="due">Steady</span></div>
+<div class="hbar"><span>Casey</span><span class="track"><span style="width:92%;background:var(--late)"></span><span class="cap"></span></span><span class="due late">Overloaded</span></div>
+<p class="soft" style="font-size:15px;margin:0">The dashed line is a comfortable load. The Hub suggests who could take something off an overloaded plate.</p>
+<div class="sample">Sample team.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 12 board report -->
+<section class="slide" aria-label="Board report">
+<div class="in">
+<div>
+<h2>The board report writes itself, if we feed it</h2>
+<p class="lead">Projects → <b>Board report</b>. Pick a month and the Hub lays out our activities and wins by strategic pillar, plus events, new members and renewals.</p>
+<ul class="pts">
+<li><b>Log a win</b> for anything worth reporting that isn't a project: a presentation, a grand opening, a new member signed.</li>
+<li>Tag every project and win with at least one pillar, or it won't be counted.</li>
+<li><b>Copy summary</b> for the board package, or <b>Print</b> a clean page.</li>
+</ul>
+</div>
+<div class="map" style="grid-template-columns:repeat(auto-fit,minmax(11em,1fr))">
+<div><h3>Advocacy</h3></div><div><h3>Connection</h3></div><div><h3>Education</h3></div>
+<div><h3>Promotion</h3></div><div><h3>Internal Management</h3></div><div><h3>Strategic Planning</h3></div>
+</div>
+</div>
+</section>
+
+<!-- 13 new members -->
+<section class="slide" aria-label="New member requests">
+<div class="in">
+<div>
+<h2>How a new member gets approved</h2>
+<p class="lead">Tools → <b>Member requests</b>. Applications from the website arrive here by themselves, marked "Website form".</p>
+<p>The board votes from one link, with no login needed. The Hub writes the board email for you to copy and send. It doesn't send emails itself.</p>
+<p class="soft">If the board link is ever forwarded outside the board, click <b>Make a new link</b> and the old one stops working.</p>
+</div>
+<div class="flow">
+<div><span>A business fills in the membership form on our website.</span></div>
+<div><span>It appears in Member requests with all their answers.</span></div>
+<div><span>Staff copy the board email and send it.</span></div>
+<div><span><b>5 approvals</b>: they're added as a member, with the tier they applied for.</span></div>
+<div><span><b>10 votes without 5 approvals</b>: not approved.</span></div>
+</div>
+</div>
+</section>
+
+<!-- 14 tools -->
+<section class="slide" aria-label="Tools">
+<div class="in one">
+<div>
+<h2>Tools for events and the front desk</h2>
+</div>
+<div class="map">
+<div><h3>Nametags</h3><p>Pick an upcoming Eventbrite event, fix any names, print. Tags are 4" × 3", six to a letter sheet.</p><p class="sub">In the print window, set Margins to None and Scale to 100%.</p></div>
+<div><h3>Event stats</h3><p>Show-up rates, the best days and times, our regulars, and businesses that keep coming but aren't members yet.</p><p class="sub">Click <b>Add as prospect</b> to turn a regular into a prospect in one step.</p></div>
+<div><h3>VIC stats</h3><p>The visitor centre numbers, read live from the stats Google Sheet. Keep filling in the Sheet as usual.</p><p class="sub"><b>Open full screen</b> for the front-desk display.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 15 dashboard -->
+<section class="slide" aria-label="Dashboard">
+<div class="in">
+<div>
+<h2>The Dashboard: how membership is doing</h2>
+<ul class="pts">
+<li>Members, yearly dues, how many renewals are paid up, and how many joined and lapsed this year.</li>
+<li>Members by tier, renewals coming up month by month, and who we haven't been in touch with.</li>
+<li>A list of data gaps, like members with no email, so we know what to tidy up.</li>
+<li>A <b>revenue projection</b> to the end of the fiscal year (Aug 31), with a slider to see what new Bronze members would add.</li>
+</ul>
+<p class="soft">Every number here comes from what we enter. Up-to-date renewals make it accurate.</p>
+</div>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><span>Dashboard · Membership revenue projection</span></div>
+<div class="sc">
+<div><span class="money" id="proj">$82,370</span><br><span class="soft">projected by Aug 31</span></div>
+<label for="nb">New Bronze members before Aug 31: <b id="nbv">0</b></label>
+<input type="range" id="nb" min="0" max="50" value="0">
+<div class="sample">Sample numbers. The real card uses our renewal dates and tier prices.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 16 habits -->
+<section class="slide" aria-label="Small habits">
+<div class="in">
+<div>
+<h2>Five small habits that keep it useful</h2>
+<p class="lead">None of these take long. Together they mean we always know who to call when an opportunity comes up.</p>
+</div>
+<div class="habits">
+<div class="habit"><span><b>Add every new prospect,</b> with how they found us and who on our team owns them.</span><span class="time">1 min</span></div>
+<div class="habit"><span><b>Tick what a business is interested in</b> whenever it comes up.</span><span class="time">1 click</span></div>
+<div class="habit"><span><b>Link sponsors and partners</b> to the project they're supporting.</span><span class="time">30 sec</span></div>
+<div class="habit"><span><b>Record a renewal</b> as soon as the payment comes in.</span><span class="time">30 sec</span></div>
+<div class="habit"><span><b>Open Today first thing</b> and tick tasks off as you finish them.</span><span class="time">1 min</span></div>
+</div>
+</div>
+</section>
+
+<!-- 17 help -->
+<section class="slide" aria-label="If something goes wrong">
+<div class="in">
+<div>
+<h2>If something goes wrong, nothing is lost</h2>
+<p class="lead">You can't really break the Hub. Every change is saved with a before-and-after copy.</p>
+<p>Member contact details belong in the Hub. Please don't email exports or backups around.</p>
+</div>
+<div class="map" style="grid-template-columns:minmax(0,1fr)">
+<div><h3>A red "Not saved" message</h3><p>Usually the internet dropped or someone edited the same record at the same moment. Reload the page and make the change again.</p></div>
+<div><h3>Deleted or changed something by mistake</h3><p>Archived members and projects can be restored, and the change log shows exactly what changed. Tell an admin.</p></div>
+<div><h3>Can't sign in</h3><p>Click <b>Forgot your password?</b> If you see "Waiting for access", an admin needs to switch your account on.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 19 close -->
+<section class="slide cover" aria-label="Questions">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="1600" height="900" fill="#123f5a"/>
+<circle cx="1250" cy="470" r="120" fill="#e8562a" opacity=".9"/>
+<path d="M0 610 C260 540 480 590 700 555 C940 515 1180 575 1600 520 V680 H0Z" fill="#245e6e"/>
+<rect y="660" width="1600" height="240" fill="#0d3247"/>
+<path d="M1100 700 h300 M1150 735 h200 M1190 770 h120" stroke="#e8562a" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+<g fill="#16383b" id="front2"></g>
+</svg>
+<div class="txt">
+<h1>Questions?</h1>
+<p>Ask anytime. The best way to learn the Hub is to use it for a week. The Today page is a good place to start.</p>
+</div>
+</section>
+
+</main>
+<nav class="ctl" aria-label="Slide controls">
+<button class="btn" id="prev">← Back</button>
+<div class="prog" aria-hidden="true"><span id="bar"></span></div>
+<span class="count" id="count" aria-live="polite">1 of 18</span>
+<button class="btn" id="next">Next →</button>
+</nav>
+<script>
+{
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+const ns = 'http://www.w3.org/2000/svg';
+
+// Pines along the shore, from a seeded random so they look the same each time.
+function pines(id, n, y0, x0, x1, s0) {
+  const g = document.getElementById(id); if (!g) return;
+  let s = s0;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const u = document.createElementNS(ns, 'use');
+    const k = .55 + r() * .7, x = x0 + (x1 - x0) * (i + r() * .6) / n;
+    u.setAttribute('href', '#pine');
+    u.setAttribute('transform', `translate(${x.toFixed(1)} ${(y0 - 150 * k).toFixed(1)}) scale(${k.toFixed(2)})`);
+    g.appendChild(u);
+  }
+}
+pines('ridge', 34, 622, 0, 1600, 7);
+pines('front', 9, 790, 0, 640, 11);
+pines('front2', 9, 700, 0, 900, 5);
+// The closing slide has no <defs>, so it borrows the pine from the cover.
+
+let cur = 0;
+const show = i => {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+};
+const update = () => {
+  const i = Math.round(deck.scrollLeft / deck.clientWidth);
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  document.getElementById('count').textContent = `${cur + 1} of ${slides.length}`;
+  document.getElementById('bar').style.width = `${(100 * (cur + 1)) / slides.length}%`;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === slides.length - 1;
+  const h = '#slide-' + (cur + 1);
+  if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
+};
+let t;
+deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); });
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input[type=text],input[type=range]')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+window.addEventListener('resize', () => slides[cur].scrollIntoView({ behavior: 'auto', inline: 'start', block: 'nearest' }));
+const start = () => {
+  const m = /^#slide-(\d+)$/.exec(location.hash);
+  if (m) { cur = Math.min(slides.length, +m[1]) - 1; slides[cur].scrollIntoView({ behavior: 'auto', inline: 'start', block: 'nearest' }); }
+  update();
+};
+window.addEventListener('hashchange', () => { const m = /^#slide-(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) show(+m[1] - 1); });
+start();
+
+// Find a member practice search.
+const people = [
+  { b: 'Lakeside Bakery', p: 'Sam Patel', e: 'sam@lakesidebakery.ca', tier: 'Bronze', renew: 'Mar 12', last: 'Call today' },
+  { b: 'North Shore Marine', p: 'Dana Fraser', e: 'dana@northshoremarine.ca', tier: 'Silver', renew: 'Nov 18', last: 'Call Nov 24' },
+  { b: 'Granite Ridge Paving', p: 'Lou Martin', e: 'office@graniteridge.ca', tier: 'Bronze', renew: 'Oct 22', last: 'Never' },
+  { b: 'Lakeview Dental', p: 'Dr. Priya Shah', e: 'priya@lakeviewdental.ca', tier: 'Gold', renew: 'Jan 5', last: 'Meeting Sep 30' },
+  { b: 'Pine & Paper Stationery', p: 'Samira Haddad', e: 'hello@pineandpaper.ca', tier: 'Associate', renew: 'Jun 1', last: 'Email Nov 2' },
+  { b: 'Falls Road Bakery Café', p: 'Tom Reid', e: 'tom@fallsroad.ca', tier: 'Bronze', renew: 'Aug 14', last: 'Note Oct 12' },
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const q = document.getElementById('q'), out = document.getElementById('results');
+const search = () => {
+  const v = q.value.trim().toLowerCase();
+  const hits = v ? people.filter(x => [x.b, x.p, x.e].some(f => f.toLowerCase().includes(v))) : people.slice(0, 3);
+  out.innerHTML = hits.length ? hits.map(x => `<div class="row"><span><b>${esc(x.b)}</b> <span class="tag">${esc(x.tier)}</span><br><span class="due">${esc(x.p)} · ${esc(x.e)}</span></span><span class="due">Renews ${esc(x.renew)}<br>Last: ${esc(x.last)}</span></div>`).join('')
+    : '<p class="soft" style="margin:0">No match. In the real Hub, try part of the name or an email.</p>';
+};
+q.addEventListener('input', search); search();
+
+// Log contact chips.
+const pick = (id, cb) => document.getElementById(id).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of e.currentTarget.querySelectorAll('button')) x.classList.toggle('on', x === b);
+  cb && cb(b.textContent);
+});
+pick('kinds');
+pick('fu', txt => {
+  document.getElementById('fuText').textContent = txt === 'No follow-up'
+    ? 'Just saved to their history. No reminder.'
+    : `A follow-up task will appear on your Today page ${txt.toLowerCase()}.`;
+});
+
+// Interested in demo.
+document.getElementById('ints').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = !b.classList.contains('on');
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  b.textContent = (on ? '✓ ' : '+ ') + b.textContent.slice(2);
+});
+
+// Revenue projection demo.
+const nb = document.getElementById('nb');
+const base = 82370;
+nb.addEventListener('input', () => {
+  document.getElementById('nbv').textContent = nb.value;
+  document.getElementById('proj').textContent = '$' + (base + 300 * nb.value).toLocaleString('en-CA');
+});
+
+}
+</script>
+</body>
+</html>
